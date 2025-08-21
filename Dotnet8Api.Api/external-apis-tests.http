@@ -1,0 +1,59 @@
+### External API Examples
+### Test the external API integration endpoints
+
+### Get Pokemon by name (PokeAPI integration)
+GET http://localhost:5006/api/ExternalApis/pokemon/ditto
+Accept: application/json
+
+###
+
+### Get Pokemon ability (PokeAPI integration)
+GET http://localhost:5006/api/ExternalApis/abilities/battle-armor
+Accept: application/json
+
+###
+
+### Create a payment (demo - will fail with real Stripe API)
+POST http://localhost:5006/api/ExternalApis/payments
+Content-Type: application/json
+
+{
+  "amount": 2000,
+  "currency": "USD",
+  "source": "tok_visa",
+  "description": "Test payment from API client"
+}
+
+###
+
+### Search catalog (demo - will fail with placeholder API)
+GET http://localhost:5006/api/ExternalApis/catalog/search?query=laptop&category=electronics&minPrice=100&maxPrice=2000
+Accept: application/json
+
+###
+
+### Get catalog item (demo - will fail with placeholder API)
+GET http://localhost:5006/api/ExternalApis/catalog/items/123
+Accept: application/json
+
+###
+
+### Update catalog item (demo - will fail with placeholder API)
+PUT http://localhost:5006/api/ExternalApis/catalog/items/123
+Content-Type: application/json
+
+{
+  "id": "123",
+  "name": "Updated Product",
+  "description": "Updated description",
+  "price": 299.99,
+  "category": "electronics",
+  "tags": ["laptop", "computer"]
+}
+
+###
+
+### Delete catalog item (demo - will fail with placeholder API)
+DELETE http://localhost:5006/api/ExternalApis/catalog/items/123
+
+###

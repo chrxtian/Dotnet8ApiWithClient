@@ -1,0 +1,90 @@
+# REST Client Tests for Dotnet8 API
+
+### Base URL
+@baseUrl = https://localhost:7154/api
+@baseUrlHttp = http://localhost:5234/api
+
+### Get all products
+GET {{baseUrl}}/products
+Accept: application/json
+
+###
+
+### Get product by ID
+GET {{baseUrl}}/products/1
+Accept: application/json
+
+###
+
+### Create new product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Gaming Monitor",
+  "description": "27-inch 4K gaming monitor with 144Hz refresh rate",
+  "price": 599.99,
+  "stockQuantity": 15
+}
+
+###
+
+### Update product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "name": "Updated Laptop",
+  "description": "Updated high-performance laptop for professional use",
+  "price": 1399.99,
+  "stockQuantity": 8
+}
+
+###
+
+### Delete product
+DELETE {{baseUrl}}/products/1
+
+###
+
+### Get API version
+GET {{baseUrl}}/version
+Accept: application/json
+
+###
+
+### Health check - simple
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
+### Health check - detailed
+GET {{baseUrl}}/health/detailed
+Accept: application/json
+
+###
+
+### Health check - built-in endpoint
+GET https://localhost:7154/health
+
+###
+
+### Root endpoint (redirects to Swagger)
+GET https://localhost:7154/
+
+### Docker endpoints (when running in Docker)
+
+### Get all products (Docker)
+GET http://localhost:8080/api/products
+Accept: application/json
+
+###
+
+### Health check (Docker)
+GET http://localhost:8080/health
+
+###
+
+### Swagger UI (Docker)
+GET http://localhost:8080/
